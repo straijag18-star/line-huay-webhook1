@@ -13,6 +13,9 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
+// --- ต่อระบบรับเลขหวย ---
+const huayWebhook = require('./Huay-Webhook');
+app.use('/webhook-huay', huayWebhook);
 const PORT = process.env.PORT || 3000;
 const CHANNEL_SECRET = process.env.LINE_CHANNEL_SECRET || '';
 const CHANNEL_ACCESS_TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN || '';
